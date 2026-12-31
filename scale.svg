@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 499.77 80.95">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: 0em;
+      }
+
+      .cls-2 {
+        letter-spacing: 0em;
+      }
+
+      .cls-3 {
+        fill: #944476;
+      }
+
+      .cls-4 {
+        fill: #5f7fbb;
+      }
+
+      .cls-5 {
+        fill: #89367e;
+      }
+
+      .cls-6 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-7, .cls-8, .cls-9 {
+        font-family: GeneralSansVariable-Bold, 'General Sans Variable';
+        font-size: 12px;
+        font-variation-settings: 'wght' 700;
+        font-weight: 700;
+      }
+
+      .cls-7, .cls-10 {
+        fill: #7b2987;
+      }
+
+      .cls-11 {
+        fill: #822f82;
+      }
+
+      .cls-12 {
+        fill: #725098;
+      }
+
+      .cls-13 {
+        fill: #78398c;
+      }
+
+      .cls-14 {
+        fill: #c77046;
+      }
+
+      .cls-15 {
+        fill: #b25e5f;
+      }
+
+      .cls-16 {
+        fill: #a3506b;
+      }
+
+      .cls-17 {
+        fill: none;
+      }
+
+      .cls-8, .cls-18 {
+        fill: #27aae1;
+      }
+
+      .cls-19 {
+        fill: #764492;
+      }
+
+      .cls-20 {
+        fill: #4799d1;
+      }
+
+      .cls-21 {
+        fill: #cf763b;
+      }
+
+      .cls-22 {
+        fill: #3ca2d8;
+      }
+
+      .cls-23 {
+        fill: #b96458;
+      }
+
+      .cls-24 {
+        fill: #9b4a70;
+      }
+
+      .cls-25 {
+        fill: #686bab;
+      }
+
+      .cls-26 {
+        fill: #6b63a5;
+      }
+
+      .cls-27 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-28 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-29 {
+        fill: #8f3d7a;
+      }
+
+      .cls-30 {
+        fill: #6476b3;
+      }
+
+      .cls-31, .cls-9 {
+        fill: #d77c2f;
+      }
+
+      .cls-32 {
+        fill: #aa5865;
+      }
+
+      .cls-33 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-34 {
+        fill: #5887c1;
+      }
+
+      .cls-35 {
+        letter-spacing: 0em;
+      }
+
+      .cls-36 {
+        fill: #bf6a51;
+      }
+
+      .cls-37 {
+        fill: #70599e;
+      }
+
+      .cls-38 {
+        clip-path: url(#clippath);
+      }
+
+      .cls-39 {
+        fill: #5291c9;
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-17" x="20.08" y="35.47" width="444.33" height="28.5" rx="14.25" ry="14.25"/>
+    </clipPath>
+  </defs>
+  <g id="Layer_1" data-name="Layer 1">
+    <g class="cls-38">
+      <rect class="cls-18" x="19.49" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-22" x="35.44" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-20" x="51.39" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-39" x="67.34" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-34" x="83.29" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-4" x="99.24" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-30" x="115.19" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-25" x="131.14" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-26" x="147.09" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-37" x="163.04" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-12" x="178.99" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-19" x="194.93" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-13" x="210.88" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-10" x="226.83" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-11" x="242.78" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-5" x="258.73" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-29" x="274.68" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-3" x="290.63" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-24" x="306.58" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-16" x="322.53" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-32" x="338.48" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-15" x="354.43" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-23" x="370.38" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-36" x="386.33" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-14" x="402.28" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-21" x="418.23" y="-9.76" width="46.08" height="118.84"/>
+      <rect class="cls-31" x="434.17" y="-9.76" width="46.08" height="118.84"/>
+    </g>
+  </g>
+  <g id="line">
+    <text class="cls-8" transform="translate(20.08 27.4)"><tspan class="cls-27" x="0" y="0">R</tspan><tspan x="8.26" y="0">e</tspan><tspan class="cls-28" x="15.35" y="0">s</tspan><tspan x="21.89" y="0">t &amp; </tspan><tspan class="cls-6" x="40.98" y="0">R</tspan><tspan x="49.24" y="0">e</tspan><tspan class="cls-28" x="56.33" y="0">s</tspan><tspan class="cls-33" x="62.87" y="0">t</tspan><tspan x="68.04" y="0">o</tspan><tspan class="cls-2" x="75.31" y="0">r</tspan><tspan x="80.47" y="0">e</tspan></text>
+    <text class="cls-7" transform="translate(189.52 27.4)"><tspan x="0" y="0">Conn</tspan><tspan class="cls-35" x="31.31" y="0">e</tspan><tspan class="cls-1" x="38.28" y="0">ct &amp; G</tspan><tspan class="cls-35" x="73.98" y="0">a</tspan><tspan class="cls-1" x="80.58" y="0">ther</tspan></text>
+    <text class="cls-9" transform="translate(366.94 27.4)"><tspan x="0" y="0">Pl</tspan><tspan class="cls-6" x="11.54" y="0">a</tspan><tspan x="18.02" y="0">y &amp; Celebr</tspan><tspan class="cls-35" x="78.6" y="0">at</tspan><tspan x="90.37" y="0">e</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plummer Park Chromatogram</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="landing" id="landing" role="region" aria-label="Opening chromatogram animation">
+    <img id="landing-image" alt="Hand-colored Plummer Park activity test strips">
+    <div class="landing-progress" id="landing-progress" role="progressbar"
+         aria-label="Loading visualization" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="landing-progress-fill" id="landing-progress-fill"></div>
+    </div>
+  </div>
+  <p id="status" role="status">Loading chromatography…</p>
+  <main id="visualization" hidden>
+    <h1 class="page-title">Plummer Park Chromatography</h1>
+    <section class="strip-section" aria-labelledby="strip-title">
+      <div class="strip-heading">
+        <h2 class="section-title strip-title" id="strip-title">Test Strip — Mapping Activity Level</h2>
+        <div class="strip-mode-toggle" role="group" aria-label="Test strip display mode">
+          <button type="button" class="strip-mode-button" data-strip-mode="level" aria-pressed="true">Activity Level</button>
+          <button type="button" class="strip-mode-button" data-strip-mode="words" aria-pressed="false" disabled>Word Cloud</button>
+        </div>
+      </div>
+      <div class="strip-map" id="strip-map" data-mode="level">
+        <div class="normalized-bar" id="normalized-bar" role="group" aria-label="Activity preferences, A through Y">
+          <canvas class="ink-canvas" aria-hidden="true"></canvas>
+          <svg class="hover-mask" id="hover-mask" aria-hidden="true">
+            <path id="hover-mask-path" fill-rule="evenodd"/>
+          </svg>
+          <div class="hit-layer"></div>
+          <div class="word-cloud-layer" id="word-cloud-layer" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+    <div class="detail-row">
+      <section class="filter-detail" id="filter-detail" aria-labelledby="disc-title">
+        <h2 class="section-title" id="disc-title">Paper Disc — Identifying Preferred Character</h2>
+        <div class="filter-composition">
+          <div class="filter-disk">
+            <svg class="filter-guides" viewBox="0 0 100 100" aria-hidden="true">
+              <g class="disk-rays" id="disk-rays"></g>
+            </svg>
+            <canvas class="filter-paper" id="filter-paper" role="img" aria-label="Empty circular preference chromatogram"></canvas>
+            <svg class="filter-outline" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="disk-outer" cx="50" cy="50" r="49.5"/>
+              <circle class="disk-inner" cx="50" cy="50" r="5.5"/>
+            </svg>
+          </div>
+          <div class="filter-annotations" id="filter-annotations" aria-hidden="true"></div>
+        </div>
+      </section>
+      <aside class="score-scale" aria-labelledby="scale-title">
+        <h2 class="section-title" id="scale-title">Activity Scale</h2>
+        <svg id="score-scale" role="img" aria-label="Normalized score"></svg>
+      </aside>
+    </div>
+    <!-- Ten full-width image sections below the disc and scale. -->
+    <div class="image-sections">
+      <section class="image-block" aria-label="Image section 1">
+        <img src="./images/Chromatography_1.jpg" alt="" loading="lazy" decoding="async">
+      </section>
+      <section class="image-block" aria-label="Image section 2">
+        <img src="./images/Chromatography_2.jpg" alt="" loading="lazy" decoding="async">
+      </section>
+      <section class="image-block" aria-label="Image section 3">
+        <img src="./images/Chromatography_3.jpg" alt="" loading="lazy" decoding="async">
+      </section>
+      <section class="image-block" aria-label="Image section 4">
+        <img src="./images/Chromatography_4.jpg" alt="" loading="lazy" decoding="async">
+      </section>
+      <section class="image-block" aria-label="Image section 5">
+        <img src="./images/Chromatography_5.jpg" alt="" loading="lazy" decoding="async">
+      </section>
+      <section class="image-block" aria-label="Image section 6">
+        <img src="./images/Chromatography_6.jpg" alt="" loading="lazy" decoding="async">
+      </section>
+      <section class="image-block" aria-label="Image section 7">
+        <img src="./images/Chromatography_7.jpg" alt="" loading="lazy" decoding="async">
+      </section>
+      <section class="image-block" aria-label="Image section 8">
+        <img src="./images/Chromatography_8.jpg" alt="" loading="lazy" decoding="async">
+      </section>
+      <section class="image-block" aria-label="Image section 9">
+        <img src="./images/Chromatography_9.jpg" alt="" loading="lazy" decoding="async">
+      </section>
+      <section class="image-block" aria-label="Image section 10">
+        <img src="./images/Chromatography_10.jpg" alt="" loading="lazy" decoding="async">
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

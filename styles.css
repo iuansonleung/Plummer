@@ -1,0 +1,575 @@
+/* Full-viewport opening sequence. Contain the original landscape artwork
+   without cropping its handwritten annotations. */
+.landing {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
+/* The opaque landing screen fades over the fully prepared content, so
+   one layer disappears exactly as the other becomes visible. */
+.landing.is-leaving { opacity: 0; }
+.landing[hidden] { display: none; }
+.landing img:not([src]) { visibility: hidden; }
+.landing img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Minimal full-width progress line, pinned to the bottom of the viewport. */
+.landing-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: #e4e4e4;
+  overflow: hidden;
+}
+.landing-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: #414042;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing { transition: none; }
+}
+
+/* Page titles and an always side-by-side detail row. */
+#visualization:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  /* Clip only invisible scale-artboard padding beyond the page margins. */
+  overflow-x: clip;
+  /* Normal document flow: extra viewport space stays BELOW the content. */
+}
+.page-title {
+  margin: clamp(16px, 3vh, 40px) var(--layout-right, 1.574%) 22px var(--layout-left, 1.747%);
+  color: #414042;
+  font: 600 clamp(20px, 2.5vw, 34px)/1.15 Arial, sans-serif;
+}
+.section-title {
+  margin: 0 0 12px;
+  padding-top: 8px;
+  border-top: 1px solid #414042;
+  color: #414042;
+  font: 600 clamp(11px, 1.15vw, 15px)/1.25 Arial, sans-serif;
+}
+.strip-title {
+  margin-inline-start: var(--layout-left, 1.747%);
+  margin-inline-end: var(--layout-right, 1.574%);
+}
+.detail-row {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(50vw * var(--scale-bar-fraction, .889069));
+  align-items: start;
+  column-gap: clamp(10px, 2vw, 32px);
+  width: var(--layout-width, 96.679%);
+  margin: clamp(28px, 6vh, 72px) 0 24px var(--layout-left, 1.747%);
+}
+/* Original artwork, with the SVG artboard cropped to its contents. */
+.strip-map {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: var(--art-aspect, 1120 / 204);
+}
+.strip-artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+}
+/* Computed from the major lines in Test Strip.svg. */
+.normalized-bar {
+  position: absolute;
+  z-index: 1;
+  overflow: visible;
+  left: var(--span-left);
+  top: var(--span-top);
+  width: var(--span-width);
+  height: var(--span-height);
+}
+.ink-canvas, .hover-mask, .hit-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ink-canvas {
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+  /* A moving transparent-to-opaque mask reveals the original pigment with
+     a soft leading edge. At 100% position the strip is completely empty;
+     at 0% it is completely visible. No raster or data values are altered. */
+  -webkit-mask-image: linear-gradient(to right, #000 47%, transparent 53%);
+  mask-image: linear-gradient(to right, #000 47%, transparent 53%);
+  -webkit-mask-size: 220% 100%;
+  mask-size: 220% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.strip-map.reveal-ink .ink-canvas {
+  animation: reveal-strip-pigment 1.5s ease-out both;
+}
+@keyframes reveal-strip-pigment {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-canvas {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .strip-map.reveal-ink .ink-canvas { animation: none; }
+}
+/* SVG overlay gives the solid cutout mask the same subtle shadow as the
+   score marker. Its overflow is visible even beyond the strip edges. */
+.hover-mask {
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+.hover-mask path {
+  filter: drop-shadow(0 2.5px 3px rgba(0, 0, 0, 0.60));
+}
+.hit-layer {
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--cell-count, 25), minmax(0, 1fr));
+}
+.hit-cell {
+  min-width: 0;
+  height: 100%;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: none;
+}
+.hit-cell:focus-visible {
+  outline: 1px solid #565656;
+  outline-offset: -1px;
+}
+/* The disc and its annotations occupy the left grid column. */
+.filter-detail {
+  min-width: 0;
+  container-type: inline-size;
+  --strip-line-weight: 1px;
+}
+.filter-composition {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: clamp(10px, 1.6vw, 28px);
+}
+.filter-disk {
+  position: relative;
+  /* Aim for half the window height, but fit into the left column. */
+  width: 50vh;
+  width: 50dvh;
+  max-width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  /* The circle starts at x=.5 in its 100-unit viewBox. */
+  transform: translateX(-0.5%);
+  flex: 0 1 auto;
+}
+.filter-paper, .filter-outline, .filter-guides {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.filter-paper {
+  background: transparent;
+  z-index: 1;
+}
+.filter-guides {
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.filter-outline {
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+.filter-outline circle, .filter-guides line {
+  fill: none;
+  stroke: #414042;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.filter-outline .disk-outer {
+  stroke-width: var(--disk-outer-weight, var(--strip-line-weight));
+}
+.filter-outline .disk-inner {
+  /* The foreground circle masks the pigment passing through the center. */
+  fill: var(--paper-background, #fff);
+  /* Matched to the SVG major guide lines. */
+  stroke-width: var(--disk-inner-weight, calc(var(--strip-line-weight) * 0.30));
+}
+.filter-guides .disk-rays line {
+  /* Tertiary rays now match the secondary guide (inner circle) weight. */
+  stroke-width: var(--disk-inner-weight, calc(var(--strip-line-weight) * 0.30));
+  stroke-dasharray: var(--strip-line-weight) var(--strip-line-weight);
+}
+.disk-rays {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: rotate-guides 120s linear infinite;
+}
+@keyframes rotate-guides {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disk-rays { animation: none; }
+}
+.filter-annotations {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-align: left;
+  flex: 0 0 auto;
+}
+.annotation-label {
+  color: #565656;
+  font: 13px/1.4 Arial, sans-serif;
+}
+.annotation-percent {
+  font: 600 13px/1.4 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+/* The scale SVG retains its 50vw size, but its visible color-bar
+   extent defines the right column and aligns to the strip outline. */
+.score-scale {
+  width: 100%;
+  min-width: 0;
+  align-self: start;
+  pointer-events: none;
+}
+.score-scale svg {
+  display: block;
+  width: var(--scale-art-width, 112.478%);
+  margin-left: var(--scale-art-offset, -4.519%);
+  height: auto;
+  overflow: visible;
+}
+/* One simple solid dot, lifted slightly off the color bar. */
+.scale-marker {
+  filter: drop-shadow(0 1px 1.4px rgba(0, 0, 0, 0.35));
+}
+
+/* On narrow columns the annotation key moves below its own disc, but the
+   disc and scale remain in the same two-column grid at every width. */
+@container (max-width: 390px) {
+  .filter-composition {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .filter-disk {
+    width: min(50dvh, 100%);
+    flex: none;
+  }
+  .filter-annotations {
+    gap: 8px;
+    max-width: 100%;
+  }
+  .annotation-label, .annotation-percent {
+    font-size: clamp(10px, 2.4vw, 13px);
+  }
+}
+@media (max-width: 520px) {
+  .page-title { margin-bottom: 16px; }
+  .section-title { margin-bottom: 8px; }
+}
+
+/* The SVG retains its own exported line weights. */
+
+#status { margin: 18px 6.5%; font: 13px/1.5 Arial, sans-serif; color: #565656; }
+
+
+/* Full-width, vertically stacked image sections; align each divider to
+   the existing strip outline and the disc/scale row. */
+.image-sections {
+  width: var(--layout-width, 96.679%);
+  margin: clamp(24px, 4vh, 48px) 0 0 var(--layout-left, 1.747%);
+}
+.image-block {
+  border-top: 1px solid #414042;
+  padding-top: 8px;
+  margin: 0 0 clamp(24px, 4vh, 48px);
+}
+.image-block img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.5 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+.analysis-cursor {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  width: 220px;
+  height: auto;
+}
+@font-face {
+  font-family: "General Sans";
+  src: local("General Sans Bold"), local("GeneralSans-Bold"),
+       url("./fonts/GeneralSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: local("General Sans Regular"), local("GeneralSans-Regular"),
+       url("./fonts/GeneralSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+body *:not(svg):not(svg *) {
+  font-family: "General Sans", sans-serif !important;
+  font-weight: 700 !important;
+}
+.annotation-item.dominant .annotation-percent {
+  font-size: 48px;
+}
+
+.annotation-item.dominant .annotation-label {
+  font-size: 30px;
+}
+.score-scale {
+  pointer-events: auto;
+}
+
+.scale-zone-hit {
+  cursor: pointer;
+}
+
+.hit-cell {
+  transition: background-color 0.3s ease;
+}
+
+.hit-cell.is-muted {
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: grayscale(1);
+}
+
+.divergence-layer {
+  position: absolute;
+  left: var(--span-left);
+  top: var(--span-top);
+  width: var(--span-width);
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.divergence-bracket {
+  position: absolute;
+  bottom: 4px;
+  height: 7px;
+
+  border-top: 1px solid #414042;
+  border-left: 1px solid #414042;
+  border-right: 1px solid #414042;
+
+  box-sizing: border-box;
+}
+
+.divergence-bracket span {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-size: clamp(8px, 0.85vw, 12px);
+  font-weight: 400 !important;
+  white-space: nowrap;
+  color: #414042;
+}
+
+/* Test-strip view toggle. Both display modes share the existing normalized-bar
+   geometry; changing modes never changes its height, width or position. */
+.strip-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 20px;
+  border-top: 1px solid #414042;
+  padding-top: 8px;
+  margin: 0 var(--layout-right, 1.574%) 12px var(--layout-left, 1.747%);
+}
+.strip-heading .strip-title {
+  border-top: 0;
+  padding: 0;
+  margin: 0;
+}
+.strip-mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.strip-mode-button {
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 4px;
+  background: transparent;
+  color: #999;
+  font-size: clamp(10px, 1.05vw, 13px);
+  line-height: 1.25;
+  cursor: pointer;
+}
+.strip-mode-button[aria-pressed="true"] {
+  color: #414042;
+  border-color: #414042;
+}
+.strip-mode-button:focus-visible {
+  outline: 1px solid #414042;
+  outline-offset: 3px;
+}
+.strip-mode-button:disabled { opacity: .45; cursor: default; }
+.word-cloud-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity .45s ease, visibility 0s linear .45s;
+}
+.word-cloud-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Word-cloud-only cell demarcation. The backgrounds sit underneath the
+   activity words, exactly aligned to the underlying A–Y cell hit targets. */
+.word-cloud-layer .wc-cell-grid {
+  pointer-events: none;
+}
+.word-cloud-layer .wc-cell-background {
+  fill: #e8e8e8;
+  fill-opacity: 0;
+  pointer-events: none;
+  transition: fill-opacity .14s ease;
+}
+.word-cloud-layer .wc-cell-background.is-highlighted {
+  fill-opacity: 1;
+}
+.word-cloud-layer .wc-cell-boundary {
+  stroke: #d3d3d3;
+  stroke-width: .65px;
+  pointer-events: none;
+}
+.word-cloud-layer .wc-word {
+  /* Intentionally overrides the project's exclusion of SVG from its font rule:
+     this live SVG uses the same loaded General Sans font as the page. */
+  font-family: var(--wc-font-family, "General Sans", sans-serif);
+  font-weight: 700;
+  pointer-events: none;
+  cursor: pointer;
+  outline: none;
+  transition: opacity .18s ease;
+}
+.word-cloud-layer .wc-word.is-muted { opacity: .12; }
+.word-cloud-layer .wc-word:focus-visible { text-decoration: underline; }
+.strip-map[data-mode="words"] .word-cloud-layer {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .45s ease;
+}
+.strip-map[data-mode="words"] .word-cloud-layer .wc-word {
+  pointer-events: visiblePainted;
+  pointer-events: bounding-box;
+}
+.strip-map .ink-canvas,
+.strip-map .hover-mask,
+.strip-map .divergence-layer,
+.strip-map .strip-artwork #Guideline {
+  transition: opacity .45s ease;
+}
+.strip-map[data-mode="words"] .ink-canvas,
+.strip-map[data-mode="words"] .hover-mask,
+.strip-map[data-mode="words"] .divergence-layer,
+.strip-map[data-mode="words"] .strip-artwork #Guideline {
+  opacity: 0;
+}
+/* Keep the original cell buttons active under the words, including keyboard
+   and score-disc inspection, but suppress the pigment-only visual filters. */
+.strip-map[data-mode="words"] .hit-cell {
+  cursor: crosshair;
+  background: transparent;
+  backdrop-filter: none;
+}
+.strip-map[data-mode="words"] .hit-cell.is-muted {
+  background: transparent;
+  backdrop-filter: none;
+}
+.strip-map[data-mode="words"] .hit-cell:focus-visible {
+  outline: 1px solid #565656;
+}
+.wc-tooltip {
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  max-width: min(330px, calc(100vw - 24px));
+  padding: 8px 10px;
+  border: 1px solid #414042;
+  background: #fff;
+  color: #414042;
+  font-family: "General Sans", sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.wc-tooltip[hidden] { display: none; }
+.wc-tooltip strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+.wc-tooltip span { display: block; }
+@media (max-width: 520px) {
+  .strip-heading { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .word-cloud-layer, .word-cloud-layer .wc-word, .word-cloud-layer .wc-cell-background,
+  .strip-map .ink-canvas, .strip-map .hover-mask, .strip-map .divergence-layer,
+  .strip-map .strip-artwork #Guideline { transition: none !important; }
+}
