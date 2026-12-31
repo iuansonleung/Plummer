@@ -192,6 +192,10 @@ function drawAnnotations(shares) {
 }
 
   function showDetail(d, shares, reactivated = false) {
+    if (bar.closest(".strip-map")?.dataset.mode === "words") {
+  updateScoreScale(d.score);
+  return;
+}
     if (currentDetail && currentDetail.d.label === d.label && !reactivated) return;
     currentDetail = { d, shares, startedAt: performance.now() };
     updateScoreScale(d.score);
