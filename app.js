@@ -305,7 +305,7 @@ let hoveredZone = null;
 
 function refreshScaleArtwork() {
   const zones = hoveredZone === null
-    ? selectedZones
+    ? [0, 1, 2]
     : [hoveredZone];
 
   scaleImage.setAttribute(
