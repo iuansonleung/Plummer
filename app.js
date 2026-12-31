@@ -286,7 +286,7 @@ async function loadScoreScale(url, data) {
   };
   // Build the four possible artwork states up front and switch the
   // actual SVG image source on selection; no overlay/filter required.
-  const states = [[], [0], [1], [2]];
+  const states = [[0, 1, 2], [0], [1], [2]];
   const variants = new Map(states.map(zones => [
     zones.join(","), svgDataUri(makeScaleVariant(doc.documentElement, geometry, zones))
   ]));
