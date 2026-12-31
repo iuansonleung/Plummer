@@ -180,6 +180,15 @@
   container-type: inline-size;
   --strip-line-weight: 1px;
 }
+#visualization:has(#strip-map[data-mode="words"]) #filter-detail {
+  opacity: 0.3;
+  filter: grayscale(100%);
+  pointer-events: none;
+}
+
+#visualization:has(#strip-map[data-mode="words"]) .disk-rays {
+  animation-play-state: paused;
+}
 .filter-composition {
   display: flex;
   align-items: center;
