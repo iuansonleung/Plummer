@@ -291,7 +291,7 @@ async function loadScoreScale(url, data) {
     zones.join(","), svgDataUri(makeScaleVariant(doc.documentElement, geometry, zones))
   ]));
   const scaleImage = create("image", {
-    href: variants.get(""), x: viewBox[0], y: viewBox[1],
+    href: variants.get("0,1,2"), x: viewBox[0], y: viewBox[1],
     width: viewBox[2], height: viewBox[3]
   });
 
